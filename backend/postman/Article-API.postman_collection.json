@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "Article API",
+    "description": "Endpoints for the Article CRUD backend (Go + Gin + PostgreSQL).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:4000" },
+    { "key": "article_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Create Article",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Belajar Golang untuk Pemula dari Nol\",\n  \"content\": \"Golang atau Go adalah bahasa pemrograman yang dikembangkan oleh Google. Bahasa ini dikenal cepat, sederhana, dan mendukung concurrency secara native melalui goroutine dan channel. Artikel ini membahas dasar-dasar Golang bagi pemula yang ingin memulai karir sebagai backend engineer.\",\n  \"category\": \"Programming\",\n  \"status\": \"draft\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/article/", "host": ["{{base_url}}"], "path": ["article", ""] }
+      }
+    },
+    {
+      "name": "Get All Articles (paged)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/article/10/0",
+          "host": ["{{base_url}}"],
+          "path": ["article", "10", "0"]
+        },
+        "description": "limit=10, offset=0. Optional query param ?status=publish|draft|thrash to filter."
+      }
+    },
+    {
+      "name": "Get All Articles (filtered by status)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/article/10/0?status=publish",
+          "host": ["{{base_url}}"],
+          "path": ["article", "10", "0"],
+          "query": [{ "key": "status", "value": "publish" }]
+        }
+      }
+    },
+    {
+      "name": "Get Article by Id",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/article/{{article_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["article", "{{article_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Update Article (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Belajar Golang untuk Pemula dari Nol (Revisi)\",\n  \"content\": \"Golang atau Go adalah bahasa pemrograman yang dikembangkan oleh Google. Bahasa ini dikenal cepat, sederhana, dan mendukung concurrency secara native melalui goroutine dan channel. Artikel ini telah direvisi dengan tambahan penjelasan mengenai instalasi dan konfigurasi environment Go.\",\n  \"category\": \"Programming\",\n  \"status\": \"publish\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/article/{{article_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["article", "{{article_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Update Article (POST)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Belajar Golang untuk Pemula dari Nol (Revisi)\",\n  \"content\": \"Golang atau Go adalah bahasa pemrograman yang dikembangkan oleh Google. Bahasa ini dikenal cepat, sederhana, dan mendukung concurrency secara native melalui goroutine dan channel. Artikel ini telah direvisi dengan tambahan penjelasan mengenai instalasi dan konfigurasi environment Go.\",\n  \"category\": \"Programming\",\n  \"status\": \"draft\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/article/{{article_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["article", "{{article_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Move to Trash (status update)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Belajar Golang untuk Pemula dari Nol\",\n  \"content\": \"Golang atau Go adalah bahasa pemrograman yang dikembangkan oleh Google. Bahasa ini dikenal cepat, sederhana, dan mendukung concurrency secara native melalui goroutine dan channel. Artikel ini membahas dasar-dasar Golang bagi pemula yang ingin memulai karir sebagai backend engineer.\",\n  \"category\": \"Programming\",\n  \"status\": \"thrash\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/article/{{article_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["article", "{{article_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Article",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base_url}}/article/{{article_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["article", "{{article_id}}"]
+        }
+      }
+    }
+  ]
+}
